@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Lekha Associates</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .page-hero {
+            background: linear-gradient(120deg, #f1f7fc, #effaf5);
+            text-align: center;
+            padding: 75px 20px;
+        }
+
+        .page-hero h1 {
+            color: #12345a;
+            font-size: 42px;
+            margin: 12px 0;
+        }
+
+        .page-hero p {
+            color: #667085;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .service-detail-card {
+            background: white;
+            padding: 30px;
+            border: 1px solid #e5eaf0;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .service-detail-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(18,52,90,0.08);
+        }
+
+        .service-detail-card ul {
+            padding-left: 20px;
+            color: #667085;
+            font-size: 14px;
+            margin: 15px 0;
+        }
+
+        .service-detail-card li {
+            margin-bottom: 8px;
+        }
+
+        .service-detail-card .btn {
+            margin-top: 12px;
+        }
+
+        .service-detail-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        @media(max-width: 800px) {
+            .service-detail-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 550px) {
+            .service-detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-hero h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="container navbar">
+
+        <a href="index.html" class="logo">
+            <i class="fa-solid fa-scale-balanced"></i>
+            <span>Lekha <b>Associates</b></span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+            aria-label="Open navigation" aria-expanded="false"
+            aria-controls="navMenu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <nav class="nav-menu" id="navMenu">
+            <a href="index.html">Home</a>
+            <a href="services.html" class="active">Services</a>
+            <a href="calculators.html">Calculators</a>
+            <a href="about.html">About</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html" class="nav-contact">Contact Us</a>
+        </nav>
+
+    </div>
+</header>
+
+<section class="page-hero">
+    <span class="eyebrow">WHAT WE OFFER</span>
+    <h1>Our Professional Services</h1>
+    <p>
+        Explore our accounting, taxation and business compliance services
+        designed to support individuals and businesses.
+    </p>
+</section>
+
+<section class="section">
+    <div class="container">
+
+        <div class="service-detail-grid">
+
+            <div class="service-detail-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-file-invoice"></i>
+                </div>
+                <h3>GST Services</h3>
+                <p>Assistance with GST registration and compliance.</p>
+                <ul>
+                    <li>GST registration guidance</li>
+                    <li>GST return filing assistance</li>
+                    <li>GST compliance support</li>
+                    <li>Input tax credit guidance</li>
+                </ul>
+                <a href="service-detail.html" class="btn btn-primary">View Details</a>
+            </div>
+
+            <div class="service-detail-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-calculator"></i>
+                </div>
+                <h3>Income Tax Return</h3>
+                <p>Support for individuals and businesses with tax filing.</p>
+                <ul>
+                    <li>ITR preparation assistance</li>
+                    <li>Income calculation</li>
+                    <li>Tax deduction guidance</li>
+                    <li>Filing support</li>
+                </ul>
+                <a href="contact.html" class="btn btn-primary">Enquire Now</a>
+            </div>
+
+            <div class="service-detail-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-building"></i>
+                </div>
+                <h3>Company Registration</h3>
+                <p>Guidance for entrepreneurs starting a new business.</p>
+                <ul>
+                    <li>Business structure guidance</li>
+                    <li>Company incorporation assistance</li>
+                    <li>Documentation support</li>
+                    <li>Registration guidance</li>
+                </ul>
+                <a href="contact.html" class="btn btn-primary">Enquire Now</a>
+            </div>
+
+            <div class="service-detail-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                </div>
+                <h3>Audit Services</h3>
+                <p>Financial review and audit-related professional support.</p>
+                <ul>
+                    <li>Financial statement review</li>
+                    <li>Audit documentation</li>
+                    <li>Compliance assistance</li>
+                    <li>Financial reporting</li>
+                </ul>
+                <a href="contact.html" class="btn btn-primary">Enquire Now</a>
+            </div>
+
+            <div class="service-detail-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <h3>Bookkeeping</h3>
+                <p>Maintain organised and accurate financial records.</p>
+                <ul>
+                    <li>Daily transaction recording</li>
+                    <li>Ledger maintenance</li>
+                    <li>Expense tracking</li>
+                    <li>Financial reports</li>
+                </ul>
+                <a href="contact.html" class="btn btn-primary">Enquire Now</a>
+            </div>
+
+            <div class="service-detail-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <h3>Tax Planning</h3>
+                <p>Understand tax options and plan your finances.</p>
+                <ul>
+                    <li>Tax-saving guidance</li>
+                    <li>Tax liability estimation</li>
+                    <li>Financial planning</li>
+                    <li>Tax regime comparison</li>
+                </ul>
+                <a href="contact.html" class="btn btn-primary">Enquire Now</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section why-section">
+    <div class="container section-heading">
+        <span class="eyebrow">NEED PROFESSIONAL GUIDANCE?</span>
+        <h2>Let's Discuss Your Requirements</h2>
+        <p>Contact our team to discuss the services you need.</p>
+        <br>
+        <a href="contact.html" class="btn btn-primary">Contact Us</a>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container footer-grid">
+
+        <div>
+            <a href="index.html" class="logo footer-logo">
+                <i class="fa-solid fa-scale-balanced"></i>
+                <span>Lekha <b>Associates</b></span>
+            </a>
+            <p>Simplifying accounting, taxation and business compliance.</p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <div>
+            <h3>Services</h3>
+            <a href="service-detail.html">GST Services</a>
+            <a href="services.html">Income Tax</a>
+            <a href="services.html">Audit</a>
+            <a href="services.html">Bookkeeping</a>
+        </div>
+
+        <div>
+            <h3>Contact</h3>
+            <p>info@lekhaassociates.example</p>
+            <p>+91 98765 43210</p>
+            <p>Pune, Maharashtra</p>
+        </div>
+
+    </div>
+
+    <div class="container copyright">
+        <p>© <span id="currentYear"></span> Lekha Associates. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="js/main.js"></script>
+
+</body>
+</html>

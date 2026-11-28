@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Free Financial Calculators | Lekha Associates</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .calculator-hero {
+            padding: 70px 0;
+            text-align: center;
+            background: linear-gradient(120deg, #f1f7fc, #effaf5);
+        }
+
+        .calculator-hero h1 {
+            color: #12345a;
+            font-size: 40px;
+            margin: 12px 0;
+        }
+
+        .calculator-hero p {
+            color: #667085;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .calculator-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 35px;
+        }
+
+        .calculator-tab {
+            padding: 12px 22px;
+            border: 1px solid #e5eaf0;
+            background: white;
+            color: #12345a;
+            border-radius: 8px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .calculator-tab.active {
+            background: #12345a;
+            color: white;
+        }
+
+        .calculator-panel {
+            display: none;
+            max-width: 850px;
+            margin: auto;
+            padding: 35px;
+            border: 1px solid #e5eaf0;
+            border-radius: 15px;
+            box-shadow: 0 12px 35px rgba(18,52,90,0.06);
+        }
+
+        .calculator-panel.active {
+            display: block;
+        }
+
+        .calculator-panel h2 {
+            color: #12345a;
+            margin-bottom: 8px;
+        }
+
+        .calculator-description {
+            color: #667085;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .calculator-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #344054;
+            font-weight: 800;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce3eb;
+            border-radius: 7px;
+            font: inherit;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #15966a;
+            box-shadow: 0 0 0 3px rgba(21,150,106,0.1);
+        }
+
+        .calculate-btn {
+            grid-column: 1 / -1;
+            border: none;
+            background: #12345a;
+            color: white;
+            padding: 14px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 800;
+        }
+
+        .calculate-btn:hover {
+            background: #15966a;
+        }
+
+        .result-box {
+            display: none;
+            margin-top: 25px;
+            padding: 25px;
+            background: #effaf5;
+            border-radius: 10px;
+        }
+
+        .result-box.show {
+            display: block;
+        }
+
+        .result-box h3 {
+            color: #12345a;
+            margin-bottom: 15px;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 10px 0;
+            border-bottom: 1px solid #d8e9df;
+            font-size: 14px;
+        }
+
+        .result-row strong {
+            color: #15966a;
+            text-align: right;
+        }
+
+        .tax-results {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .tax-card {
+            background: white;
+            padding: 20px;
+            border-radius: 9px;
+            border: 1px solid #d8e9df;
+        }
+
+        .tax-card h4 {
+            color: #12345a;
+            margin-bottom: 10px;
+        }
+
+        .tax-card strong {
+            color: #15966a;
+            font-size: 22px;
+        }
+
+        .calculator-note {
+            color: #667085;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+
+        @media(max-width: 600px) {
+            .calculator-form,
+            .tax-results {
+                grid-template-columns: 1fr;
+            }
+
+            .calculator-panel {
+                padding: 22px;
+            }
+
+            .calculator-hero h1 {
+                font-size: 31px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <div class="container navbar">
+
+        <a href="index.html" class="logo">
+            <i class="fa-solid fa-scale-balanced"></i>
+            <span>Lekha <b>Associates</b></span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle"
+            aria-label="Open navigation" aria-expanded="false"
+            aria-controls="navMenu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <nav class="nav-menu" id="navMenu">
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="calculators.html" class="active">Calculators</a>
+            <a href="about.html">About</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html" class="nav-contact">Contact Us</a>
+        </nav>
+
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="calculator-hero">
+    <div class="container">
+
+        <span class="eyebrow">FREE FINANCIAL TOOLS</span>
+
+        <h1>Financial Calculators</h1>
+
+        <p>
+            Plan your loans, investments and taxes with our
+            easy-to-use financial calculators.
+        </p>
+
+    </div>
+</section>
+
+<!-- CALCULATORS -->
+<section class="section">
+    <div class="container">
+
+        <div class="calculator-tabs">
+            <button class="calculator-tab active" data-tab="emi">EMI Calculator</button>
+            <button class="calculator-tab" data-tab="sip">SIP Calculator</button>
+            <button class="calculator-tab" data-tab="tax">Income Tax</button>
+        </div>
+
+        <!-- EMI -->
+        <div class="calculator-panel active" id="emi">
+
+            <h2><i class="fa-solid fa-house"></i> EMI Calculator</h2>
+
+            <p class="calculator-description">
+                Calculate the monthly instalment for your loan.
+            </p>
+
+            <form class="calculator-form" id="emiForm">
+
+                <div class="form-group">
+                    <label for="loanAmount">Loan Amount (₹)</label>
+                    <input type="number" id="loanAmount" min="1"
+                        value="1000000" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loanRate">Annual Interest Rate (%)</label>
+                    <input type="number" id="loanRate" min="0"
+                        step="0.01" value="8.5" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loanYears">Loan Duration (Years)</label>
+                    <input type="number" id="loanYears" min="1"
+                        max="50" value="20" required>
+                </div>
+
+                <button class="calculate-btn" type="submit">
+                    Calculate EMI
+                </button>
+
+            </form>
+
+            <div class="result-box" id="emiResult" aria-live="polite"></div>
+
+        </div>
+
+        <!-- SIP -->
+        <div class="calculator-panel" id="sip">
+
+            <h2><i class="fa-solid fa-chart-line"></i> SIP Calculator</h2>
+
+            <p class="calculator-description">
+                Estimate the potential future value of your monthly investment.
+            </p>
+
+            <form class="calculator-form" id="sipForm">
+
+                <div class="form-group">
+                    <label for="sipAmount">Monthly Investment (₹)</label>
+                    <input type="number" id="sipAmount" min="1"
+                        value="5000" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="sipRate">Expected Annual Return (%)</label>
+                    <input type="number" id="sipRate" min="0"
+                        step="0.01" value="12" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="sipYears">Investment Period (Years)</label>
+                    <input type="number" id="sipYears" min="1"
+                        max="50" value="10" required>
+                </div>
+
+                <button class="calculate-btn" type="submit">
+                    Calculate SIP
+                </button>
+
+            </form>
+
+            <div class="result-box" id="sipResult" aria-live="polite"></div>
+
+        </div>
+
+        <!-- TAX -->
+        <div class="calculator-panel" id="tax">
+
+            <h2><i class="fa-solid fa-file-invoice-dollar"></i> Income Tax Estimator</h2>
+
+            <p class="calculator-description">
+                Estimate income tax under the old and new tax regimes
+                for FY 2026-27.
+            </p>
+
+            <form class="calculator-form" id="taxForm">
+
+                <div class="form-group">
+                    <label for="annualIncome">Annual Gross Income (₹)</label>
+                    <input type="number" id="annualIncome" min="0"
+                        value="1000000" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="deductions">Eligible Deductions (₹)</label>
+                    <input type="number" id="deductions" min="0"
+                        value="150000" required>
+                </div>
+
+                <button class="calculate-btn" type="submit">
+                    Estimate Income Tax
+                </button>
+
+            </form>
+
+            <div class="result-box" id="taxResult" aria-live="polite"></div>
+
+        </div>
+
+        <p class="calculator-note">
+            Disclaimer: These calculators provide estimates for educational
+            purposes only. SIP returns are not guaranteed. Tax estimates
+            are simplified and do not account for every exemption, deduction,
+            rebate, surcharge or special tax rate. Consult a qualified tax
+            professional before making financial decisions or filing returns.
+        </p>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container footer-grid">
+
+        <div>
+            <a href="index.html" class="logo footer-logo">
+                <i class="fa-solid fa-scale-balanced"></i>
+                <span>Lekha <b>Associates</b></span>
+            </a>
+            <p>Simplifying accounting, taxation and business compliance.</p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <div>
+            <h3>Our Services</h3>
+            <a href="services.html">GST Services</a>
+            <a href="services.html">Income Tax</a>
+            <a href="services.html">Audit</a>
+        </div>
+
+        <div>
+            <h3>Contact</h3>
+            <p>info@lekhaassociates.example</p>
+            <p>+91 98765 43210</p>
+            <p>Pune, Maharashtra</p>
+        </div>
+
+    </div>
+
+    <div class="container copyright">
+        <p>© <span id="currentYear"></span> Lekha Associates. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/calculators.js"></script>
+
+</body>
+</html>
+

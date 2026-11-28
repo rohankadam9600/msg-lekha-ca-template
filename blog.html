@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog & Tax Updates | Lekha Associates</title>
+    <meta name="description" content="Read simple guides about GST, income tax, business registration and financial planning.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        .blog-hero {
+            background: linear-gradient(120deg, #12345a, #1c5278);
+            color: white;
+            text-align: center;
+            padding: 85px 20px;
+        }
+
+        .blog-hero h1 {
+            font-size: clamp(32px, 5vw, 46px);
+            margin-bottom: 15px;
+        }
+
+        .blog-hero p {
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.8;
+            color: #e2edf5;
+        }
+
+        .blog-section {
+            padding: 70px 20px;
+            background: #f4f8fb;
+        }
+
+        .blog-container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .blog-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .blog-heading h2 {
+            color: #12345a;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .blog-heading p {
+            color: #667085;
+        }
+
+        .blog-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 35px;
+        }
+
+        .filter-btn {
+            border: 1px solid #dce5ed;
+            background: white;
+            color: #12345a;
+            padding: 10px 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #15966a;
+            color: white;
+            border-color: #15966a;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .blog-card {
+            background: white;
+            border: 1px solid #e5eaf0;
+            border-radius: 14px;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(18, 52, 90, 0.09);
+        }
+
+        .blog-card-image {
+            min-height: 170px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 55px;
+            color: white;
+            background: linear-gradient(135deg, #12345a, #15966a);
+        }
+
+        .blog-card-content {
+            padding: 23px;
+        }
+
+        .blog-category {
+            display: inline-block;
+            color: #15966a;
+            background: #eaf7f1;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+            margin-bottom: 13px;
+        }
+
+        .blog-card h3 {
+            color: #12345a;
+            font-size: 19px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .blog-card p {
+            color: #667085;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .blog-meta {
+            color: #8792a2;
+            font-size: 12px;
+            margin-bottom: 17px;
+        }
+
+        .blog-read-more {
+            color: #15966a;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .blog-read-more:hover {
+            color: #12345a;
+        }
+
+        .blog-cta {
+            background: white;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .blog-cta h2 {
+            color: #12345a;
+            margin-bottom: 12px;
+        }
+
+        .blog-cta p {
+            color: #667085;
+            margin-bottom: 22px;
+        }
+
+        .blog-cta a {
+            display: inline-block;
+            background: #15966a;
+            color: white;
+            text-decoration: none;
+            padding: 13px 25px;
+            border-radius: 7px;
+            font-weight: 700;
+        }
+
+        .blog-cta a:hover {
+            background: #117b57;
+        }
+
+        .no-posts {
+            display: none;
+            text-align: center;
+            color: #667085;
+            padding: 25px;
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 850px) {
+            .blog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .blog-hero {
+                padding: 65px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-calculator"></i></span>
+                <span>Lekha <strong>Associates</strong></span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="calculators.html">Calculators</a>
+                <a href="about.html">About</a>
+                <a href="blog.html" class="active">Blog</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Blog Hero -->
+    <section class="blog-hero">
+        <h1>Financial Knowledge & Updates</h1>
+        <p>
+            Simple and useful information about taxation, GST, business
+            compliance and financial planning to help you make better decisions.
+        </p>
+    </section>
+
+    <!-- Blog Articles -->
+    <section class="blog-section">
+        <div class="blog-container">
+
+            <div class="blog-heading">
+                <h2>Latest Articles</h2>
+                <p>Explore our guides and learn something useful today.</p>
+            </div>
+
+            <!-- Category Filters -->
+            <div class="blog-filters" aria-label="Filter articles">
+                <button class="filter-btn active" data-filter="all">All Articles</button>
+                <button class="filter-btn" data-filter="gst">GST</button>
+                <button class="filter-btn" data-filter="tax">Income Tax</button>
+                <button class="filter-btn" data-filter="business">Business</button>
+                <button class="filter-btn" data-filter="finance">Finance</button>
+            </div>
+
+            <div class="blog-grid" id="blogGrid">
+
+                <!-- Article 1 -->
+                <article class="blog-card" data-category="gst">
+                    <div class="blog-card-image">
+                        <i class="fa-solid fa-file-invoice-dollar"></i>
+                    </div>
+                    <div class="blog-card-content">
+                        <span class="blog-category">GST</span>
+                        <div class="blog-meta">
+                            <i class="fa-regular fa-calendar"></i> Tax Guide
+                        </div>
+                        <h3>Understanding GST Registration in India</h3>
+                        <p>
+                            Learn what GST registration means, who may need it
+                            and what documents are generally required.
+                        </p>
+                        <a href="blog-post.html" class="blog-read-more">
+                            Read Article <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Article 2 -->
+                <article class="blog-card" data-category="tax">
+                    <div class="blog-card-image">
+                        <i class="fa-solid fa-receipt"></i>
+                    </div>
+                    <div class="blog-card-content">
+                        <span class="blog-category">Income Tax</span>
+                        <div class="blog-meta">
+                            <i class="fa-regular fa-calendar"></i> Tax Guide
+                        </div>
+                        <h3>Income Tax Return: A Beginner's Guide</h3>
+                        <p>
+                            Understand what an income tax return is, why it
+                            matters and what information you should prepare.
+                        </p>
+                        <a href="blog-post.html" class="blog-read-more">
+                            Read Article <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Article 3 -->
+                <article class="blog-card" data-category="business">
+                    <div class="blog-card-image">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+                    <div class="blog-card-content">
+                        <span class="blog-category">Business</span>
+                        <div class="blog-meta">
+                            <i class="fa-regular fa-calendar"></i> Business Guide
+                        </div>
+                        <h3>How to Start a Small Business in India</h3>
+                        <p>
+                            Explore basic business planning, registration
+                            options and important compliance considerations.
+                        </p>
+                        <a href="blog-post.html" class="blog-read-more">
+                            Read Article <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Article 4 -->
+                <article class="blog-card" data-category="finance">
+                    <div class="blog-card-image">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <div class="blog-card-content">
+                        <span class="blog-category">Finance</span>
+                        <div class="blog-meta">
+                            <i class="fa-regular fa-calendar"></i> Finance Guide
+                        </div>
+                        <h3>Why Financial Planning Matters</h3>
+                        <p>
+                            Discover how budgeting, saving and planning can
+                            help you work towards your financial goals.
+                        </p>
+                        <a href="blog-post.html" class="blog-read-more">
+                            Read Article <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Article 5 -->
+                <article class="blog-card" data-category="gst">
+                    <div class="blog-card-image">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <div class="blog-card-content">
+                        <span class="blog-category">GST</span>
+                        <div class="blog-meta">
+                            <i class="fa-regular fa-calendar"></i> Compliance Guide
+                        </div>
+                        <h3>Why Maintaining Business Records Is Important</h3>
+                        <p>
+                            Understand how proper invoices, bills and records
+                            can support better business accounting.
+                        </p>
+                        <a href="blog-post.html" class="blog-read-more">
+                            Read Article <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Article 6 -->
+                <article class="blog-card" data-category="tax">
+                    <div class="blog-card-image">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <div class="blog-card-content">
+                        <span class="blog-category">Income Tax</span>
+                        <div class="blog-meta">
+                            <i class="fa-regular fa-calendar"></i> Tax Guide
+                        </div>
+                        <h3>Documents to Keep Ready Before Filing ITR</h3>
+                        <p>
+                            Get familiar with common documents such as Form 16,
+                            bank statements and investment details.
+                        </p>
+                        <a href="blog-post.html" class="blog-read-more">
+                            Read Article <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <div class="no-posts" id="noPosts">
+                    No articles found in this category.
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="blog-cta">
+        <h2>Need Help With Tax or Accounting?</h2>
+        <p>Contact our demo consultancy team to learn more about our services.</p>
+        <a href="contact.html">Contact Us</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <div>
+                <h3>Lekha Associates</h3>
+                <p>Simple financial guidance for individuals and businesses.</p>
+            </div>
+
+            <div>
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="services.html">Services</a>
+                <a href="calculators.html">Calculators</a>
+                <a href="about.html">About</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div>
+                <h4>Contact</h4>
+                <p><i class="fa-regular fa-envelope"></i> info@lekhaassociates.example</p>
+                <p><i class="fa-solid fa-phone"></i> +91 98765 43210</p>
+                <p><i class="fa-solid fa-location-dot"></i> Pune, Maharashtra</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span id="currentYear"></span> Lekha Associates. Demo website for educational purposes.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+<div class="checklist">
+    <h3>Tax Preparation Checklist</h3>
+
+    <label>
+        <input type="checkbox">
+        PAN Card
+    </label>
+
+    <label>
+        <input type="checkbox">
+        Aadhaar Card
+    </label>
+
+    <label>
+        <input type="checkbox">
+        Bank Statements
+    </label>
+
+    <label>
+        <input type="checkbox">
+        Form 16
+    </label>
+
+    <label>
+        <input type="checkbox">
+        Investment Proofs
+    </label>
+</div>
+    <!-- Blog Category Filter -->
+    <script>
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        const blogCards = document.querySelectorAll(".blog-card");
+        const noPosts = document.getElementById("noPosts");
+
+        filterButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                const selectedCategory = button.dataset.filter;
+                let visibleCount = 0;
+
+                filterButtons.forEach(btn => btn.classList.remove("active"));
+                button.classList.add("active");
+
+                blogCards.forEach(card => {
+                    const category = card.dataset.category;
+                    const shouldShow =
+                        selectedCategory === "all" ||
+                        selectedCategory === category;
+
+                    card.style.display = shouldShow ? "block" : "none";
+
+                    if (shouldShow) visibleCount++;
+                });
+
+                noPosts.style.display = visibleCount === 0 ? "block" : "none";
+            });
+        });
+    </script>
+
